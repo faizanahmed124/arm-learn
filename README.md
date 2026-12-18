@@ -4,7 +4,6 @@ A 2-link robot arm that **learns its own inverse kinematics** with a neural netw
 
 No PyTorch, no TensorFlow, no ROS, no GPU. Just Python, NumPy and Matplotlib.
 
-![Arm drawing a heart](assets/heart.gif)
 
 ## The problem
 
@@ -55,16 +54,4 @@ pytest                 # run the tests
 
 - **Unique solutions:** joint limits (`q1 ∈ [-90°, 180°]`, `q2 ∈ [6°, 174°]`) fix the elbow side, so every reachable point has exactly one IK solution. Without this, a network trained with MSE would average the two elbow solutions and produce a wrong answer.
 - **Honest evaluation:** error is measured in end-effector space (run the predicted angles through forward kinematics), not just joint-angle MSE.
-- **Known limitation:** the raw network is least accurate near the edge of the workspace, as the error map shows. That is exactly where the Jacobian refinement step helps most.
-
-## Roadmap
-
-- [ ] 3-link arm with redundancy (infinitely many IK solutions, needs a mixture-density network)
-- [ ] Obstacle avoidance in joint space
-- [ ] Physics simulation (PyBullet) with a real 6-DOF arm
-- [ ] Compare against a PyTorch implementation
-
-## License
-
-MIT
-# arm-learn
+- **Known limitation:** the raw network is least accurate near the edge of the workspace, as the error map shows. 
