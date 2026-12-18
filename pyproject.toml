@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "armlearn"
+version = "0.1.0"
+description = "Learning inverse kinematics for a 2-link robot arm with a NumPy neural network"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["armlearn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
